@@ -1,237 +1,227 @@
-# 📖 Automatic Novel Generation Tool
+# LocalSend
 
-[中文文档](./README_zh-CN.md) | English
+[![CI status][ci-badge]][ci-workflow]
 
-> ~~Currently I don't have much energy to maintain this project. The project brings no revenue, and with graduation approaching I have many other priorities. If time permits in the future I may consider a refactor using newer technologies. — 2025/09/24~~
->
->- ~~**(2026/03/09):** This project will be refactored soon, featuring modern implementations and fresh creative concepts.~~
->
-> **Update (2026/03/25):** The refactored version has completed initial development (only the main framework is done, features are not yet available) and will be uploaded to the dev branch within a week. Subsequent development will also be synchronized on the branch.
+[ci-badge]: https://github.com/localsend/localsend/actions/workflows/ci.yml/badge.svg
+[ci-workflow]: https://github.com/localsend/localsend/actions/workflows/ci.yml
 
-<div align="center">
-  
-✨ **Core Features** ✨
+[Homepage][homepage] • [Discord][discord] • [GitHub][github] • [Codeberg][codeberg]
 
-| Module                | Key Capabilities                        |
-|-----------------------|-----------------------------------------|
-| 🎨 Novel Setting Workshop | Worldbuilding / Character Design / Plot Blueprint |
-| 📖 Intelligent Chapter Generation | Multi-stage generation to ensure plot coherence |
-| 🧠 State Tracking System | Character development trajectory / Foreshadowing management |
-| 🔍 Semantic Search Engine | Vector-based long-term context consistency |
-| 📚 Knowledge Base Integration | Supports local document references |
-| ✅ Automatic Proofreading | Detects plot contradictions and logical conflicts |
-| 🖥 Visual Workbench | Full-process GUI for configuration / generation / proofreading |
+[English](README.md) • [中文](README_ZH.md) • [日本語](README_JA.md) • [ภาษาไทย](README_TH.md) • [Filipino](README_PH.md) • [Polski](README_PL.md) • [Español](README_ES.md)
 
-</div>
+[homepage]: https://localsend.org
+[discord]: https://discord.gg/GSRWmQNP87
+[github]: https://github.com/localsend/localsend
+[codeberg]: https://codeberg.org/localsend/localsend
 
-> A multifunctional novel generator built on large language models. Helps you efficiently create long-form stories with consistent settings and rigorous logic.
+LocalSend is a free, open-source app that allows you to securely share files and messages with nearby devices over your local network without needing an internet connection.
 
----
+- [About](#about)
+- [Screenshots](#screenshots)
+- [Download](#download)
+- [How It Works](#how-it-works)
+- [Getting Started](#getting-started)
+- [Contributing](#contributing)
+  - [Translation](#translation)
+  - [Bug Fixes and Improvements](#bug-fixes-and-improvements)
+- [Building](#building)
+  - [Android](#android)
+  - [iOS](#ios)
+  - [macOS](#macos)
+  - [Windows](#windows)
+  - [Linux](#linux)
 
-## 📑 Table of Contents
-1. [Environment Preparation](#-environment-preparation)  
-2. [Project Structure](#-project-structure)  
-3. [Configuration Guide](#⚙️-configuration-guide)  
-4. [Run Instructions](#🚀-run-instructions)  
-5. [User Guide](#📘-user-guide)  
-6. [FAQ](#❓-faq)  
+## About
 
----
+LocalSend is a cross-platform app that enables secure communication between devices using a REST API and HTTPS encryption. Unlike other messaging apps that rely on external servers, LocalSend doesn't require an internet connection or third-party servers, making it a fast and reliable solution for local communication.
 
-## 🛠 Environment Preparation
-Ensure the environment meets the following requirements:
-- **Python 3.9+** (recommended 3.10–3.12)
-- **pip** package manager
-- Valid API keys:
-   - Cloud services: OpenAI / DeepSeek, etc.
-   - Local services: Ollama or other OpenAI-compatible interfaces
+## Screenshots
 
----
+<img src="https://localsend.org/img/screenshot-iphone.webp" alt="iPhone screenshot" height="300"/> <img src="https://localsend.org/img/screenshot-pc.webp" alt="PC screenshot" height="300"/>
 
-## 📥 Installation
-1. **Download the project**  
-    - Download the project ZIP from [GitHub](https://github.com) or clone the repository:
-       ```bash
-       git clone https://github.com/YILING0013/AI_NovelGenerator
-       ```
+## Download
 
+It is recommended to download the app either from an app store or from a package manager because the app does not have an auto-update.
 
-2. **Install build tools (optional)**  
-    - If some packages fail to install, visit [Visual Studio Build Tools](https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/) to download and install C++ build tools required by some modules.
-    - By default the installer includes MSBuild only; make sure to select **C++ Desktop Development** from the workload list.
+| Windows                 | macOS                   | Linux              | Android        | iOS           | Fire OS    |
+|-------------------------|-------------------------|--------------------|----------------|---------------|------------|
+| [Winget][]              | [App Store][]           | [Flathub][]        | [Play Store][] | [App Store][] | [Amazon][] |
+| [Scoop][]               | [Homebrew][]            | [Nixpkgs][]        | [F-Droid][]    |               |            |
+| [Chocolatey][]          | [DMG Installer][latest] | [Snap][]           | [APK][latest]  |               |            |
+| [EXE Installer][latest] |                         | [AUR][]            |                |               |            |
+| [Portable ZIP][latest]  |                         | [TAR][latest]      |                |               |            |
+|                         |                         | [DEB][latest]      |                |               |            |
+|                         |                         | [AppImage][latest] |                |               |            |
 
-3. **Install dependencies and run**  
-    - Open a terminal and change to the project directory:
-       ```bash
-       cd AI_NovelGenerator
-       ```
-    - Install project dependencies:
-       ```bash
-       pip install -r requirements.txt
-       ```
-    - After installation run the main program:
-       ```bash
-       python main.py
-       ```
+Read more about [distribution channels][].
 
-If some dependencies are still missing, manually run:
+[windows store]: https://www.microsoft.com/store/apps/9NCB4Z0TZ6RR
+[app store]: https://apps.apple.com/us/app/localsend/id1661733229
+[play store]: https://play.google.com/store/apps/details?id=org.localsend.localsend_app
+[f-droid]: https://f-droid.org/packages/org.localsend.localsend_app
+[amazon]: https://www.amazon.com/dp/B0BW6MP732
+[winget]: https://github.com/microsoft/winget-pkgs/tree/master/manifests/l/LocalSend/LocalSend
+[scoop]: https://scoop.sh/#/apps?s=0&d=1&o=true&q=localsend&id=fb88113be361ca32c0dcac423cb4afdeda0b0c66
+[chocolatey]: https://community.chocolatey.org/packages/localsend
+[homebrew]: https://github.com/localsend/homebrew-localsend
+[flathub]: https://flathub.org/apps/details/org.localsend.localsend_app
+[nixpkgs]: https://search.nixos.org/packages?show=localsend
+[snap]: https://snapcraft.io/localsend
+[aur]: https://aur.archlinux.org/packages/localsend-bin
+[latest]: https://github.com/localsend/localsend/releases/latest
+[distribution channels]: https://github.com/localsend/localsend/blob/main/CONTRIBUTING.md#distribution
+
+## Setup
+
+In most cases, LocalSend should work out of the box. However, if you are having trouble sending or receiving files, you may need to configure your firewall to allow LocalSend to communicate over your local network.
+
+| Traffic Type | Protocol | Port  | Action |
+|--------------|----------|-------|--------|
+| Incoming     | TCP, UDP | 53317 | Allow  |
+| Outgoing     | TCP, UDP | Any   | Allow  |
+
+Also make sure to disable AP isolation on your router. It should be usually disabled by default but some routers may have it enabled (especially guest networks).
+
+**Portable Mode**
+
+(Introduced in v1.13.0)
+
+Create a file named `settings.json` located in the same directory as the executable.
+This file can be empty.
+The app will use this file to store settings instead of the default location.
+
+**Start hidden**
+
+(Updated in v1.15.0)
+
+To start the app hidden (only in tray), use the `--hidden` flag (example: `localsend_app.exe --hidden`).
+
+On v1.14.0 and earlier, the app starts hidden if `autostart` flag is set, and the hidden setting is enabled.
+
+## How It Works
+
+LocalSend uses a secure communication protocol that allows devices to communicate with each other using a REST API. All data is sent securely over HTTPS, and the TLS/SSL certificate is generated on the fly on each device, ensuring maximum security.
+
+For more information on the LocalSend Protocol, see the [documentation](https://github.com/localsend/protocol).
+
+## Getting Started
+
+To compile LocalSend from the source code, follow these steps:
+
+1. Install Flutter [directly](https://flutter.dev) or using [fvm](https://fvm.app) (see [version required](.fvmrc))
+2. Clone the `LocalSend` repository
+3. Run `cd app` to enter the app directory
+4. Run `flutter pub get` to download dependencies
+5. Run `flutter run` to start the app
+
+> [!NOTE]
+> LocalSend currently requires an older Flutter version (specified in [.fvmrc](.fvmrc))
+> and thus build issues may be caused by a mismatch between the required and the (system-wide) installed Flutter version.  
+> To make development more consistent, LocalSend uses [fvm](https://fvm.app) to manage the project Flutter version.
+> After installing `fvm`, run `fvm flutter` instead of `flutter`.
+
+## Contributing
+
+We welcome contributions from anyone interested in helping improve LocalSend. If you'd like to contribute, there are a few ways to get involved:
+
+### Translation
+
+You can help translate this app to other languages!
+
+1. Fork this repository
+2. Choose one
+   - Add missing translations in existing languages: Only update `_missing_translations_<locale>.json` in [app/assets/i18n][i18n]
+   - Fix existing translations: Update `strings_<locale>.i18n.json` in [app/assets/i18n][i18n]
+   - Add new languages: Create a new file; see also: [locale codes][].
+3. Optional: Re-run this app
+   1. Run `cd app` to enter the app directory.
+   2. Make sure you have [run](#getting-started) this app once.
+   3. Update translations via `flutter pub run slang`
+   4. Run the app via `flutter run`
+   5. Open a pull request
+
+[i18n]: https://github.com/localsend/localsend/tree/main/app/assets/i18n
+[locale codes]: https://saimana.com/list-of-country-locale-code/
+
+**_Take note:_ Fields decorated with `@` are not meant to be translated; they are not used in the app in any way, being merely informative text about the file or to give context to the translator.**
+
+### Bug Fixes and Improvements
+
+- **Bug Fixes:** If you find a bug, please create a pull request with a clear description of the issue and how to fix it.
+- **Improvements:** Have an idea for how to improve LocalSend? Please create an issue first to discuss why the improvement is needed.
+
+For more information, see the [contributing guide](https://github.com/localsend/localsend/blob/main/CONTRIBUTING.md).
+
+## Building
+
+These commands are intended for maintainers only.
+
+### Android
+
+Traditional APK
+
 ```bash
-pip install <package-name>
-```
-to install them.
-
-
-## 🗂 Project Structure
-```
-novel-generator/
-├── main.py                      # Entry file, runs the GUI
-├── consistency_checker.py       # Consistency checks to prevent plot conflicts
-|—— chapter_directory_parser.py  # Directory parsing
-|—— embedding_adapters.py        # Embedding interface wrappers
-|—— llm_adapters.py              # LLM interface wrappers
-├── prompt_definitions.py        # AI prompt templates
-├── utils.py                     # Utility functions and file operations
-├── config_manager.py            # Configuration manager (API keys, base URL)
-├── config.json                  # User configuration (optional)
-├── novel_generator/             # Core chapter generation logic
-├── ui/                          # Graphical user interface
-└── vectorstore/                 # (Optional) Local vector DB storage
+flutter build apk
 ```
 
----
+AppBundle for Google Play
 
-## ⚙️ Configuration Guide
-### 📌 Basic configuration (`config.json`)
-```json
-{
-   "api_key": "sk-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-   "base_url": "https://api.openai.com/v1",
-   "interface_format": "OpenAI",
-   "model_name": "gpt-4o-mini",
-   "temperature": 0.7,
-   "max_tokens": 4096,
-   "embedding_api_key": "sk-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-   "embedding_interface_format": "OpenAI",
-   "embedding_url": "https://api.openai.com/v1",
-   "embedding_model_name": "text-embedding-ada-002",
-   "embedding_retrieval_k": 4,
-   "topic": "The protagonist of Star Rail travels to Genshin Impact's Teyvat continent, saves it, and develops complex relationships with its characters.",
-   "genre": "Fantasy",
-   "num_chapters": 120,
-   "word_number": 4000,
-   "filepath": "D:/AI_NovelGenerator/filepath"
-}
-```
-
-### 🔧 Explanation
-1. **Generation model configuration**
-   - `api_key`: API key for the LLM service
-   - `base_url`: API endpoint (for local services use the Ollama address)
-   - `interface_format`: Interface mode
-   - `model_name`: Main generation model (e.g., gpt-4, claude-3)
-   - `temperature`: Creativity parameter (0–1, higher is more creative)
-   - `max_tokens`: Maximum model response length
-
-2. **Embedding model configuration**
-   - `embedding_model_name`: Embedding model name (e.g., Ollama's nomic-embed-text)
-   - `embedding_url`: Service endpoint
-   - `embedding_retrieval_k`: Number of nearest neighbors to retrieve
-
-3. **Novel parameters**
-   - `topic`: Core story theme
-   - `genre`: Genre
-   - `num_chapters`: Total number of chapters
-   - `word_number`: Target words per chapter
-   - `filepath`: Path to save generated files
-
----
-
-## 🚀 Run Instructions
-### Method 1 — Run with Python
 ```bash
-python main.py
+flutter build appbundle
 ```
-This launches the GUI for interactive use.
 
-### Method 2 — Build an executable
-If you want to run the tool on machines without Python, package it with **PyInstaller**:
+### iOS
+
 ```bash
-pip install pyinstaller
-pyinstaller main.spec
+flutter build ipa
 ```
-After packaging an executable (e.g., `main.exe` on Windows) will appear in the `dist/` folder.
 
----
+### macOS
 
-## 📘 User Guide
-1. **After launching the app, fill in the basic parameters:**  
-   - **API Key & Base URL** (e.g., `https://api.openai.com/v1`)  
-   - **Model name** (e.g., `gpt-3.5-turbo`, `gpt-4o`)  
-   - **Temperature** (0–1, controls creative variance)  
-   - **Topic** (e.g., "AI uprising in a post-apocalyptic world")  
-   - **Genre** (e.g., "Sci-fi" / "Fantasy" / "Urban Fantasy")  
-   - **Number of chapters** and **words per chapter** (e.g., 10 chapters × ~3000 words)  
-   - **Save path** (create a new output folder for results)
+```bash
+flutter build macos
+```
 
-2. **Click "Step1. Generate Settings"**  
-   - The system will generate, based on topic/genre/chapter count:  
-     - `Novel_setting.txt`: Worldbuilding, characters, trigger points and foreshadowing.  
-   - You can view or edit these settings after generation.
+### Windows
 
-3. **Click "Step2. Generate Directory"**  
-   - The system will use `Novel_setting.txt` to produce:  
-     - `Novel_directory.txt`: Chapter titles and short prompts.  
-   - You can review and modify chapter titles and descriptions.
+**Traditional**
 
-4. **Click "Step3. Generate Chapter Draft"**  
-   - Before generating a chapter you can:  
-     - Set the chapter number (e.g., `1`)  
-     - Provide chapter-specific guidance in the "This chapter guidance" box  
-   - When you generate a chapter the system will:  
-     - Read prior settings, `Novel_directory.txt`, and finalized chapters  
-     - Use vector retrieval to recall relevant context for coherence  
-     - Produce an outline (`outline_X.txt`) and chapter text (`chapter_X.txt`)  
-   - You can view and edit the draft in the editor pane.
+```bash
+flutter build windows
+```
 
-5. **Click "Step4. Finalize Current Chapter"**  
-   - The system will:  
-     - Update the global summary (`global_summary.txt`)  
-     - Update character states (`character_state.txt`)  
-     - Update the vector store (so future chapters can use the latest info)  
-     - Update major plot points (e.g., `plot_arcs.txt`)  
-   - After finalizing you will see the finalized text in `chapter_X.txt`.
+**Local MSIX App**
 
-6. **Consistency check (optional)**  
-   - Click the "[Optional] Consistency Proofread" button to scan the latest chapter for conflicts (character logic, plot contradictions, etc.).  
-   - If conflicts are detected, detailed messages will appear in the log area.
+```bash
+flutter pub run msix:create
+```
 
-7. **Repeat steps 4–6** until all chapters are generated and finalized.
+**Store ready**
 
-> Vector retrieval tips:
-> 1. Explicitly set the embedding interface and model name.
-> 2. For local Ollama embeddings start the Ollama service first:
->    ```bash
->    ollama serve  # Start the service
->    ollama pull nomic-embed-text  # Download/enable the model
->    ```
-> 3. Clear the `vectorstore` directory after switching embedding models.
-> 4. For cloud embeddings ensure the API permissions are enabled.
+```bash
+flutter pub run msix:create --store
+```
 
----
+### Linux
 
-## ❓ FAQ
-### Q1: Expecting value: line 1 column 1 (char 0)
+**Traditional**
 
-This error usually indicates the API did not return valid JSON—sometimes an HTML error page or other unexpected content was returned.
+```bash
+flutter build linux
+```
 
-### Q2: HTTP/1.1 504 Gateway Timeout?
+**AppImage**
 
-Check the stability of the API endpoint and network connectivity.
+```bash
+appimage-builder --recipe AppImageBuilder.yml
+```
 
-### Q3: How do I switch Embedding providers?
+**Snap**
 
-Enter the new provider settings in the GUI fields for embedding configuration.
+Feel free to open a pull request. There is a `snap` branch to play with.
 
----
+## Contributors
 
-If you have further questions or feature requests, please open an issue on the project repository.
+<a href="https://github.com/localsend/localsend/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=localsend/localsend"  alt="Localsend Contributors"/>
+</a>

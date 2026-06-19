@@ -1,21 +1,44 @@
-/Novel_Src
-/.venv
-/build
-/dist
-/.vscode
-/__pycache__
-__pycache__/
-*.pyc
-/markdown
-/vectorstore
-/example
-config.json
-config_test.json
-.idea/
-/novel
-app.log
-test.py
-/backup
-uv.lock
-.python-version
-pyproject.toml
+/.fvm
+.idea
+
+# Flutter SDK (downloaded separately)
+/flutter_sdk/
+
+# Build artifacts
+/app/build/
+/build/
+/dist/
+*.exe
+*.msix
+*.appinstaller
+
+# Third-party archives
+/localsend-main.zip
+
+# Source binary
+/海聊.png
+
+# Linux AppImage
+/app/AppDir
+/app/appimage-build
+
+.refena_inspector/
+
+/secrets
+
+# Dart/Flutter
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/generated_plugin_registrant.dart
+
+# IDE
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
